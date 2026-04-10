@@ -1,0 +1,6 @@
+VBGROUP 5.0
+StartupProject=Vbp01\Projekt1.vbp
+Project=Vbp02\Projekt2.vbp
+Project=Vbp03\Projekt3.vbp
+Project=Vbp04\Projekt4.vbp
+Project=Vbp05\DHTMLProject.vbp
