@@ -110,6 +110,12 @@ Begin VB.Form FMain
          Caption         =   "Exit"
       End
    End
+   Begin VB.Menu mnuVBProject 
+      Caption         =   "Project"
+      Begin VB.Menu mnuVBProjectProperties 
+         Caption         =   "Projekteigenschaften"
+      End
+   End
 End
 Attribute VB_Name = "FMain"
 Attribute VB_GlobalNameSpace = False
@@ -142,6 +148,10 @@ Private Sub Form_Resize()
     If W > 0 And H > 0 Then
         Panel1.Move l, t, W, H
     End If
+End Sub
+
+Private Sub mnuVBProjectProperties_Click()
+    FVBPProperties.Show vbModal, Me
 End Sub
 
 Private Sub PnlRight_Resize()
@@ -196,18 +206,18 @@ Private Sub mnuFileProjectOpen_Click()
     '   die m_VBGGroup neu anlegen ohne PathFilename
     '   die ausgewählte vbp öffnen und der m_VBGroup.VBProjects hinzufügen
     
-    Dim PFN As PathFileName: Set PFN = MApp.GetOpenFileName(Me)
-    If PFN Is Nothing Then Exit Sub
+    Dim pfn As PathFileName: Set pfn = MApp.GetOpenFileName(Me)
+    If pfn Is Nothing Then Exit Sub
     Dim vbp As VBProject
-    Dim ext As String: ext = LCase(PFN.Extension)
+    Dim ext As String: ext = LCase(pfn.Extension)
     Select Case ext
     Case ".vbp"
         Set m_VBPGroup = MNew.VBPrjGroupN("")
         'unknown unbenannt, ohne Pathfilename
-        Set vbp = MNew.VBProject(MNew.ConfigIniDocument(PFN))
+        Set vbp = MNew.VBProject(MNew.ConfigIniDocument(pfn))
         m_VBPGroup.VBProjects.Add vbp
     Case ".vbg"
-        Set m_VBPGroup = MNew.VBPrjGroup(MNew.ConfigIniDocument(PFN))
+        Set m_VBPGroup = MNew.VBPrjGroup(MNew.ConfigIniDocument(pfn))
         'Set VBP = MNew.VBProject(MNew.ConfigIniDocument(PFN))
     End Select
     'Set m_VBPGroup = mnew.VBPrjgroup( 'MNew.ConfigIniDocument(PFN)

@@ -28,7 +28,7 @@ Private m_StartupPrj As VBProject
 Private m_VBProjects As List 'Of VBProject
 
 Private Sub Class_Initialize()
-    Set m_VBProjects = MNew.List(vbObject) ', , True) 'Of VBProject
+    Set m_VBProjects = MNew.List(EDataType.vbObject) ', , True) 'Of VBProject
 End Sub
 
 Friend Sub New_(ini As ConfigIniDocument)
@@ -65,12 +65,12 @@ Private Sub Ini_Parse()
         End If
     End If
     
-    Dim sec As ConfigIniSection
+    Dim Sec As ConfigIniSection
     Dim vbp As VBProject
-    Set sec = m_iniRoot.Filter("Project")
-    Dim i As Long: u = sec.KeyValues.Count - 1
+    Set Sec = m_iniRoot.Filter("Project")
+    Dim i As Long: u = Sec.KeyValues.Count - 1
     For i = 0 To u
-        Set kv = sec.KeyValues.Item(i)
+        Set kv = Sec.KeyValues.Item(i)
         s = kv.Value: Set PFN = MNew.PathFileName(m_IniFile.PFN.Path & "\" & s)
         Set vbp = MNew.VBProject(MNew.ConfigIniDocument(PFN))
         m_VBProjects.Add vbp
