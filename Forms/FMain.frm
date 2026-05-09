@@ -176,7 +176,7 @@ Sub UpdateView()
     If m_VBPGroup.StartupProject Is Nothing Then
         Set vbp = m_VBPGroup.VBProjects.First
         If vbp Is Nothing Then Exit Sub
-        Set m_Tree = MNew.Twig(vbp.Name)
+        Set m_Tree = MNew.Twig(vbp.Properties.Name)
         m_Tree.AddLeaf MNew.Leaf(vbp.Name, vbp.ToStr) 'vbp.PFN.Value)
     Else
         Set m_Tree = MNew.Twig(m_VBPGroup.Name)
