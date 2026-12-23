@@ -141,12 +141,12 @@ End Sub
 
 Private Sub Form_Resize()
     Dim tppx As Single: tppx = IIf(Me.ScaleMode = vbTwips, Screen.TwipsPerPixelX, 1)
-    Dim l As Single, t As Single, W As Single, H As Single
+    Dim L As Single, T As Single, W As Single, H As Single
     Dim Brdr As Single ': Brdr = 8 * tppx
-    l = 1 * Brdr:     W = Me.ScaleWidth - 1 * Brdr - l
-    t = Panel1.Top:   H = Me.ScaleHeight - 1 * Brdr - t
+    L = 1 * Brdr:     W = Me.ScaleWidth - 1 * Brdr - L
+    T = Panel1.Top:   H = Me.ScaleHeight - 1 * Brdr - T
     If W > 0 And H > 0 Then
-        Panel1.Move l, t, W, H
+        Panel1.Move L, T, W, H
     End If
 End Sub
 
@@ -157,16 +157,16 @@ End Sub
 Private Sub PnlRight_Resize()
     'will be triggered through Splitter-resizing
     Dim tppx As Single: tppx = IIf(Me.ScaleMode = vbTwips, Screen.TwipsPerPixelX, 1)
-    Dim l As Single, t As Single, W As Single, H As Single
+    Dim L As Single, T As Single, W As Single, H As Single
     Dim Brdr As Single ': Brdr = 8 * tppx
     'L = 1 * Brdr:        W = PnlRight.ScaleWidth - 1 * Brdr - L
-    l = 3 * tppx:             W = PnlRight.ScaleWidth - 1 * Brdr - l
+    L = 3 * tppx:             W = PnlRight.ScaleWidth - 1 * Brdr - L
     'T = LblTreePath.Top: H = LblTreePath.Height
-    t = 3 * tppx:             H = LblTreePath.Height
-    If W > 0 And H > 0 Then LblTreePath.Move l, t, W, H
-    l = 0:    t = t + H:
-    W = PnlRight.ScaleWidth - 1 * Brdr: H = PnlRight.ScaleHeight - 1 * Brdr - t
-    If W > 0 And H > 0 Then TBCode.Move l, t, W, H
+    T = 3 * tppx:             H = LblTreePath.Height
+    If W > 0 And H > 0 Then LblTreePath.Move L, T, W, H
+    L = 0:    T = T + H:
+    W = PnlRight.ScaleWidth - 1 * Brdr: H = PnlRight.ScaleHeight - 1 * Brdr - T
+    If W > 0 And H > 0 Then TBCode.Move L, T, W, H
     
 End Sub
 
@@ -176,16 +176,16 @@ Sub UpdateView()
     If m_VBPGroup.StartupProject Is Nothing Then
         Set vbp = m_VBPGroup.VBProjects.First
         If vbp Is Nothing Then Exit Sub
-        Set m_Tree = MNew.Twig(vbp.Properties.Name)
-        m_Tree.AddLeaf MNew.Leaf(vbp.Name, vbp.ToStr) 'vbp.PFN.Value)
+        Set m_Tree = MNew.Twig(vbp.Props.Name)
+        m_Tree.AddLeaf MNew.Leaf(vbp.Props.Name, vbp.ToStr) 'vbp.PFN.Value)
     Else
         Set m_Tree = MNew.Twig(m_VBPGroup.Name)
         Set vbp = m_VBPGroup.StartupProject
-        m_Tree.AddLeaf MNew.Leaf("StartupProject", vbp.ToStr)
+        m_Tree.AddLeaf MNew.Leaf("StartupProject", ByVal vbp.ToStr)
         Dim i As Long
         For i = 0 To m_VBPGroup.VBProjects.Count - 1
             Set vbp = m_VBPGroup.VBProjects.Item(i)
-            m_Tree.AddLeaf MNew.Leaf(vbp.Name, vbp.ToStr) 'PFN.Value)
+            m_Tree.AddLeaf MNew.Leaf(vbp.Props.Name.Value, vbp.ToStr) 'PFN.Value)
         Next
     End If
     Set mTreeLB = MNew.TreeListBox(LBTree, 4, m_Tree)

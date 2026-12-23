@@ -1,7 +1,7 @@
 VERSION 5.00
 Begin VB.Form FVBPMoreOptimis 
    Caption         =   "Form1"
-   ClientHeight    =   4350
+   ClientHeight    =   4335
    ClientLeft      =   120
    ClientTop       =   465
    ClientWidth     =   7215
@@ -15,20 +15,11 @@ Begin VB.Form FVBPMoreOptimis
       Strikethrough   =   0   'False
    EndProperty
    LinkTopic       =   "Form1"
-   ScaleHeight     =   4350
+   ScaleHeight     =   4335
    ScaleWidth      =   7215
    StartUpPosition =   3  'Windows-Standard
    Begin VB.CommandButton BtnCancel 
       Caption         =   "Abbrechen"
-      BeginProperty Font 
-         Name            =   "Segoe UI"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
       Height          =   375
       Left            =   3720
       TabIndex        =   8
@@ -37,15 +28,6 @@ Begin VB.Form FVBPMoreOptimis
    End
    Begin VB.CommandButton BtnOK 
       Caption         =   "OK"
-      BeginProperty Font 
-         Name            =   "Segoe UI"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
       Height          =   375
       Left            =   1680
       TabIndex        =   7
@@ -54,15 +36,6 @@ Begin VB.Form FVBPMoreOptimis
    End
    Begin VB.CheckBox Check6 
       Caption         =   "Keine Überprüfung auf sichere Pentium(TM)-Fliesskommaoperationen."
-      BeginProperty Font 
-         Name            =   "Segoe UI"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
       Height          =   375
       Left            =   240
       TabIndex        =   6
@@ -71,15 +44,6 @@ Begin VB.Form FVBPMoreOptimis
    End
    Begin VB.CheckBox Check5 
       Caption         =   "Ungerundete Fliesskommaoperationen zulassen."
-      BeginProperty Font 
-         Name            =   "Segoe UI"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
       Height          =   375
       Left            =   240
       TabIndex        =   5
@@ -88,15 +52,6 @@ Begin VB.Form FVBPMoreOptimis
    End
    Begin VB.CheckBox Check4 
       Caption         =   "Keine Überprüfung auf Fehler bei Fliesskommaberechnungen."
-      BeginProperty Font 
-         Name            =   "Segoe UI"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
       Height          =   375
       Left            =   240
       TabIndex        =   4
@@ -105,15 +60,6 @@ Begin VB.Form FVBPMoreOptimis
    End
    Begin VB.CheckBox Check3 
       Caption         =   "Keine Überprüfung auf Ganzzahlüberlauf."
-      BeginProperty Font 
-         Name            =   "Segoe UI"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
       Height          =   375
       Left            =   240
       TabIndex        =   3
@@ -122,15 +68,6 @@ Begin VB.Form FVBPMoreOptimis
    End
    Begin VB.CheckBox Check2 
       Caption         =   "Keine Überprüfung der Arraygrenzen."
-      BeginProperty Font 
-         Name            =   "Segoe UI"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
       Height          =   375
       Left            =   240
       TabIndex        =   2
@@ -139,15 +76,6 @@ Begin VB.Form FVBPMoreOptimis
    End
    Begin VB.CheckBox Check1 
       Caption         =   "Annehmen, dass kein Aliasing verwendet wird."
-      BeginProperty Font 
-         Name            =   "Segoe UI"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
       Height          =   375
       Left            =   240
       TabIndex        =   1
@@ -156,15 +84,6 @@ Begin VB.Form FVBPMoreOptimis
    End
    Begin VB.Label Label1 
       Caption         =   "Achtung: Nach Aktivierung der folgenden Optimierungen kann das Programm evtl. nicht mehr ausgeführt werden."
-      BeginProperty Font 
-         Name            =   "Segoe UI"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
       Height          =   615
       Left            =   240
       TabIndex        =   0

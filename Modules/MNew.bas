@@ -10,11 +10,11 @@ Public Function List(Of_T As EDataType, _
     Set List = New List: List.New_ Of_T, ArrColStrTypList, IsHashed, Capacity, GrowRate, GrowSize
 End Function
 
-Public Function IndentStack(aTabSize As Long) As IndentStack
-    Set IndentStack = New IndentStack: IndentStack.New_ aTabSize
+Public Function IndentStack(ByVal TabSize As Long) As IndentStack
+    Set IndentStack = New IndentStack: IndentStack.New_ TabSize
 End Function
 
-Public Function Leaf(aName As String, aValue) As Leaf
+Public Function Leaf(aName As String, ByVal aValue) As Leaf
     Set Leaf = New Leaf: Leaf.New_ aName, aValue
 End Function
 

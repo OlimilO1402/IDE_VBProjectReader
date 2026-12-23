@@ -142,13 +142,13 @@ Public Property Get Props() As VBProjProps:           Set Props = m_Props:      
 
 Public Function ToStr() As String
     Dim s As String
-    s = s & "Type=" & EVBProjectType_ToStr(m_Type) & vbCrLf
+    s = s & "Type=" & EVBProjectType_ToStr(m_Props.VBProjectType) & vbCrLf
     Dim i As Long
     Dim vcf As VBCodeFile
     For i = 0 To m_References.Count - 1
         Set vcf = m_References.Item(i):
         If Not vcf Is Nothing Then
-            s = s & "Reference=" & vcf.Name & vbCrLf
+            s = s & "Reference=" & vcf.pfn.Value & vbCrLf
         End If
     Next
     For i = 0 To m_Objects.Count - 1
@@ -225,13 +225,13 @@ Public Function ToStr() As String
     Next
     
     'all files
-    If Not Me.ResFile32 Is Nothing Then
-        s = s & "ResFile32=" & Me.ResFile32.Value & vbCrLf
+    If Not m_Props.ResFile32 Is Nothing Then
+        s = s & "ResFile32=" & m_Props.ResFile32.Value & vbCrLf
     End If
-    s = s & "IconForm=" & Me.IconForm & vbCrLf
-    s = s & "Startup=" & Me.Startup & vbCrLf
-    If Not Me.HelpFile Is Nothing Then
-        s = s & "HelpFile=" & Me.HelpFile.Value & vbCrLf
+    s = s & "IconForm=" & m_Props.IconForm.Value & vbCrLf
+    s = s & "Startup=" & m_Props.Startup.Value & vbCrLf
+    If Not m_Props.HelpFile Is Nothing Then
+        s = s & "HelpFile=" & m_Props.HelpFile.Value & vbCrLf
     End If
     s = s & m_Props.ToStr
     ToStr = s

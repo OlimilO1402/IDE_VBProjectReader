@@ -198,7 +198,7 @@ Public Property Get Command32() As Nullable:                           Set Comma
 Public Property Get Name() As Nullable:                                     Set Name = m_Name:                   End Property
 Public Property Get HelpContextID() As Nullable:                   Set HelpContextID = m_HelpContextID:          End Property
 Public Property Get CompatibleMode() As Nullable:                 Set CompatibleMode = m_CompatibleMode:         End Property
-Public Property Get Version() As Version:                                Set Version = m_Ver:                    End Property
+Public Property Get Version() As Version:                                Set Version = m_Version:                End Property
 Public Property Get AutoIncrementVer() As Nullable:             Set AutoIncrementVer = m_AutoIncrementVer:       End Property
 Public Property Get ServerSupportFiles() As Nullable:         Set ServerSupportFiles = m_ServerSupportFiles:     End Property
 Public Property Get VersionCompanyName() As Nullable:         Set VersionCompanyName = m_VersionCompanyName:     End Property
@@ -259,7 +259,7 @@ Public Property Get MaxNumberOfThreads() As Nullable:         Set MaxNumberOfThr
 Public Function ToStr() As String
     Dim s As String
     If m_Title.HasValue Then s = s & "Title=" & Me.Title & vbCrLf
-    If m_ExeName32.HasValue Then s = s & "ExeName32=" & MString.Qutesadd(Me.ExeName32) & vbCrLf
+    If m_ExeName32.HasValue Then s = s & "ExeName32=" & MString.AddQuotesIfNot(Me.ExeName32) & vbCrLf
     If m_Command32.HasValue Then s = s & "Command32=" & MString.AddQuotesIfNot(Me.Command32) & vbCrLf
     If m_Name.HasValue Then s = s & "Name=" & MString.AddQuotesIfNot(Me.Name) & vbCrLf
     If m_HelpContextID.HasValue Then s = s & "HelpContextID=" & MString.AddQuotesIfNot(Me.HelpContextID) & vbCrLf
