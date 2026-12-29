@@ -46,6 +46,14 @@ Begin VB.Form FMain
          TabIndex        =   2
          Top             =   0
          Width           =   5535
+         Begin VB.CommandButton Command1 
+            Caption         =   "Command1"
+            Height          =   375
+            Left            =   360
+            TabIndex        =   5
+            Top             =   0
+            Width           =   495
+         End
          Begin VB.TextBox TBCode 
             BeginProperty Font 
                Name            =   "Consolas"
@@ -124,11 +132,22 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 Private m_VBPGroup As VBPrjGroup
+Private m_CurProj  As VBProject
 Private m_Tree     As Twig
-Private m_curLeaf  As Leaf
+Private m_CurLeaf  As Leaf
 Private mSpLit1    As Splitter
 Private WithEvents mTreeLB As TreeListBox
 Attribute mTreeLB.VB_VarHelpID = -1
+
+Private Sub Command1_Click()
+    Dim pfn As PathFileName
+    Set pfn = MNew.PathFileName("..\AOK_Hooffacker.pdf")
+    If pfn.PathJoin(MNew.PathFileName("C:\TestDir\CDIsos\")) Then
+        MsgBox "pfn.PathJoin OK"
+    End If
+    MsgBox pfn.Exists
+    MsgBox pfn.Value
+End Sub
 
 Private Sub Form_Load()
     Set m_Tree = MNew.Twig("")
@@ -150,8 +169,16 @@ Private Sub Form_Resize()
     End If
 End Sub
 
+Private Sub LBTree_Click()
+    'dim
+End Sub
+
 Private Sub mnuVBProjectProperties_Click()
-    FVBPProperties.Show vbModal, Me
+    'FVBPProperties.Show vbModal, Me
+    If m_CurProj Is Nothing Then Exit Sub
+    If m_CurProj.Props Is Nothing Then Exit Sub
+    If MNew.ModalDialog(FVBPProperties, FVBPProperties.BtnOK, FVBPProperties.BtnCancel).ShowDialog(m_CurProj.Props, Me) = vbCancel Then Exit Sub
+    
 End Sub
 
 Private Sub PnlRight_Resize()
@@ -176,8 +203,8 @@ Sub UpdateView()
     If m_VBPGroup.StartupProject Is Nothing Then
         Set vbp = m_VBPGroup.VBProjects.First
         If vbp Is Nothing Then Exit Sub
-        Set m_Tree = MNew.Twig(vbp.Props.Name)
-        m_Tree.AddLeaf MNew.Leaf(vbp.Props.Name, vbp.ToStr) 'vbp.PFN.Value)
+        Set m_Tree = MNew.Twig(vbp.Props.Name.Value)
+        m_Tree.AddLeaf MNew.Leaf(vbp.Props.Name.Value, vbp.ToStr) 'vbp.PFN.Value)
     Else
         Set m_Tree = MNew.Twig(m_VBPGroup.Name)
         Set vbp = m_VBPGroup.StartupProject
@@ -241,9 +268,10 @@ End Sub
 
 Private Sub mTreeLB_Click()
     
-    Set m_curLeaf = mTreeLB.Selection
-    LblTreePath.Caption = m_curLeaf.Path
-    TBCode.text = m_curLeaf.Value
+    Set m_CurLeaf = mTreeLB.Selection
+    LblTreePath.Caption = m_CurLeaf.Path
+    TBCode.text = m_CurLeaf.Value
+    'Set m_CurProj = m_VBPGroup.VBProjects.ItemByKey(m_curLeaf.Name)
     'TBValue.Text = m_curLeaf.Value
     'If m_Hist Is Nothing Then
     '    Set m_Hist = New Collection

@@ -7,7 +7,7 @@ Begin VB.Form FVBPProperties
    ClientWidth     =   10530
    BeginProperty Font 
       Name            =   "Segoe UI"
-      Size            =   9.75
+      Size            =   9
       Charset         =   0
       Weight          =   400
       Underline       =   0   'False
@@ -18,142 +18,243 @@ Begin VB.Form FVBPProperties
    ScaleHeight     =   8430
    ScaleWidth      =   10530
    StartUpPosition =   3  'Windows-Standard
+   Begin VB.PictureBox PnlCompile 
+      Appearance      =   0  '2D
+      ForeColor       =   &H80000008&
+      Height          =   5415
+      Left            =   360
+      ScaleHeight     =   5385
+      ScaleWidth      =   7785
+      TabIndex        =   34
+      Top             =   840
+      Width           =   7815
+      Begin VB.TextBox TxtDllBaseAddress 
+         Height          =   375
+         Left            =   2160
+         TabIndex        =   71
+         Text            =   "&H11000000"
+         Top             =   3720
+         Width           =   2415
+      End
+      Begin VB.Frame Frame4 
+         Height          =   2775
+         Left            =   120
+         TabIndex        =   63
+         Top             =   840
+         Width           =   7575
+         Begin VB.CommandButton BtnMoreOptimisations 
+            Caption         =   "Weitere Optimierungen ..."
+            Height          =   375
+            Left            =   120
+            TabIndex        =   69
+            Top             =   2280
+            Width           =   2655
+         End
+         Begin VB.CheckBox ChkGenerDebugInfos 
+            Caption         =   "Debug-Informationen für symbolischen Debugger generieren"
+            Height          =   375
+            Left            =   120
+            TabIndex        =   68
+            Top             =   1800
+            Width           =   6015
+         End
+         Begin VB.CheckBox ChkOptimPentPro 
+            Caption         =   "Für Pentium Pro (tm) optimieren"
+            Height          =   375
+            Left            =   120
+            TabIndex        =   67
+            Top             =   1440
+            Width           =   3495
+         End
+         Begin VB.OptionButton ObNoOptim 
+            Caption         =   "Keine Optimierung"
+            Height          =   375
+            Left            =   120
+            TabIndex        =   66
+            Top             =   960
+            Width           =   5655
+         End
+         Begin VB.OptionButton ObOptimCodeSize 
+            Caption         =   "Code-Größe optimieren"
+            Height          =   375
+            Left            =   120
+            TabIndex        =   65
+            Top             =   600
+            Width           =   5655
+         End
+         Begin VB.OptionButton ObOptimExecSpeed 
+            Caption         =   "Code-Ausführungsgeschwindigkeit optimieren"
+            Height          =   375
+            Left            =   120
+            TabIndex        =   64
+            Top             =   240
+            Width           =   5655
+         End
+      End
+      Begin VB.OptionButton ObCompileNative 
+         Caption         =   "Kompilieren zu System-Code (Native Code)"
+         Height          =   375
+         Left            =   240
+         TabIndex        =   62
+         Top             =   480
+         Width           =   4575
+      End
+      Begin VB.OptionButton ObCompilePCode 
+         Caption         =   "Kompilieren zu P-Code"
+         Height          =   375
+         Left            =   240
+         TabIndex        =   61
+         Top             =   120
+         Width           =   4575
+      End
+      Begin VB.Label Label17 
+         BackStyle       =   0  'Transparent
+         Caption         =   "DLL-Basisadresse:"
+         Height          =   375
+         Left            =   240
+         TabIndex        =   70
+         Top             =   3720
+         Width           =   1815
+      End
+   End
    Begin VB.PictureBox PnlGeneral 
-      Height          =   6255
+      Appearance      =   0  '2D
+      ForeColor       =   &H80000008&
+      Height          =   5295
       Left            =   120
-      ScaleHeight     =   6195
-      ScaleWidth      =   8115
+      ScaleHeight     =   5265
+      ScaleWidth      =   7785
       TabIndex        =   5
       Top             =   600
-      Width           =   8175
+      Width           =   7815
       Begin VB.TextBox TxtHlpContextID 
          Height          =   375
-         Left            =   5640
+         Left            =   5400
          TabIndex        =   31
-         Top             =   2280
+         Top             =   1800
          Width           =   2295
       End
       Begin VB.CheckBox ChkHoldInMemory 
          Caption         =   "In Speicher erhalten"
          Height          =   375
-         Left            =   240
+         Left            =   120
          TabIndex        =   30
-         Top             =   5160
+         Top             =   4440
          Width           =   2655
       End
       Begin VB.CheckBox ChkLicKeyNecessary 
          Caption         =   "Lizenzierungsschlüssel erforderlich"
          Height          =   375
-         Left            =   240
+         Left            =   120
          TabIndex        =   29
-         Top             =   4680
+         Top             =   4080
          Width           =   3615
       End
       Begin VB.CheckBox ChkUpdateAcXCtrls 
          Caption         =   "ActiveX-Steuerelem. aktualisieren"
          Height          =   375
-         Left            =   240
+         Left            =   120
          TabIndex        =   28
-         Top             =   4200
+         Top             =   3720
          Width           =   3495
       End
       Begin VB.CheckBox ChkUncontrolledExec 
          Caption         =   "Unbeaufsichtigte Ausführung"
          Height          =   375
-         Left            =   240
+         Left            =   120
          TabIndex        =   27
-         Top             =   3720
+         Top             =   3360
          Width           =   3375
       End
       Begin VB.CommandButton Command1 
-         Caption         =   ". . ."
+         Caption         =   "..."
          Height          =   375
-         Left            =   4800
+         Left            =   4680
          TabIndex        =   26
-         Top             =   2280
+         Top             =   1800
          Width           =   615
       End
       Begin VB.TextBox TxtProjectDescription 
          Height          =   375
-         Left            =   240
+         Left            =   120
          TabIndex        =   25
-         Top             =   3120
-         Width           =   7695
+         Top             =   2760
+         Width           =   7575
       End
       Begin VB.TextBox TxtHelpFile 
          Height          =   375
-         Left            =   240
+         Left            =   120
          TabIndex        =   23
-         Top             =   2280
+         Top             =   1800
          Width           =   4575
       End
       Begin VB.TextBox TxtProjectName 
          Height          =   375
-         Left            =   240
+         Left            =   120
          TabIndex        =   21
-         Top             =   1440
-         Width           =   5175
+         Top             =   1080
+         Width           =   5055
       End
       Begin VB.ComboBox CmbStartObject 
-         Height          =   375
+         Height          =   345
          ItemData        =   "FVBProject.frx":0000
-         Left            =   4200
+         Left            =   4080
          List            =   "FVBProject.frx":000D
          TabIndex        =   18
-         Top             =   600
-         Width           =   3735
+         Top             =   360
+         Width           =   3615
       End
       Begin VB.ComboBox CmbProjectType 
-         Height          =   375
+         Height          =   345
          ItemData        =   "FVBProject.frx":0029
-         Left            =   240
+         Left            =   120
          List            =   "FVBProject.frx":0039
          TabIndex        =   16
-         Top             =   600
+         Top             =   360
          Width           =   3735
       End
       Begin VB.Frame FraThreadingModel 
          Caption         =   "Threading-Modell"
-         Height          =   2415
+         Height          =   1935
          Left            =   4200
          TabIndex        =   6
-         Top             =   3600
-         Width           =   3735
+         Top             =   3240
+         Width           =   3495
          Begin VB.VScrollBar VScroll1 
             Height          =   360
-            Left            =   2160
+            Left            =   1920
             TabIndex        =   13
-            Top             =   1800
+            Top             =   1440
             Width           =   375
          End
          Begin VB.TextBox TxtNumOfThreads 
             Height          =   375
-            Left            =   1080
+            Left            =   840
             TabIndex        =   12
             Text            =   "1"
-            Top             =   1800
+            Top             =   1440
             Width           =   1095
          End
          Begin VB.OptionButton OptThreadPool 
             Caption         =   "Thread-Pool:"
             Height          =   375
-            Left            =   240
+            Left            =   120
             TabIndex        =   11
-            Top             =   1320
+            Top             =   1080
             Width           =   1575
          End
          Begin VB.OptionButton OptThreadPerObj 
             Caption         =   "Thread pro Objekt"
             Height          =   375
-            Left            =   240
+            Left            =   120
             TabIndex        =   10
-            Top             =   840
+            Top             =   720
             Width           =   2415
          End
          Begin VB.ComboBox CmbThreadingModel 
-            Height          =   375
+            Height          =   345
             ItemData        =   "FVBProject.frx":007C
-            Left            =   240
+            Left            =   120
             List            =   "FVBProject.frx":0086
             TabIndex        =   9
             Top             =   360
@@ -162,59 +263,265 @@ Begin VB.Form FVBPProperties
          Begin VB.Label Label1 
             Caption         =   "Threads"
             Height          =   375
-            Left            =   2640
+            Left            =   2400
             TabIndex        =   14
-            Top             =   1800
+            Top             =   1440
             Width           =   855
          End
       End
       Begin VB.Label Label7 
+         BackStyle       =   0  'Transparent
          Caption         =   "Kontext-ID für Projekthilfe:"
          Height          =   615
-         Left            =   5640
+         Left            =   5400
          TabIndex        =   32
-         Top             =   1680
+         Top             =   1320
          Width           =   1935
       End
       Begin VB.Label Label6 
          Caption         =   "Projektbeschreibung:"
          Height          =   255
-         Left            =   240
+         Left            =   120
          TabIndex        =   24
-         Top             =   2760
+         Top             =   2520
          Width           =   2055
       End
       Begin VB.Label Label5 
+         BackStyle       =   0  'Transparent
          Caption         =   "Name der Hilfedatei:"
          Height          =   255
-         Left            =   240
+         Left            =   120
          TabIndex        =   22
-         Top             =   1920
+         Top             =   1560
          Width           =   2055
       End
       Begin VB.Label Label4 
+         BackStyle       =   0  'Transparent
          Caption         =   "Projektname:"
          Height          =   255
-         Left            =   240
+         Left            =   120
          TabIndex        =   20
-         Top             =   1080
+         Top             =   840
          Width           =   1215
       End
       Begin VB.Label Label3 
+         BackStyle       =   0  'Transparent
          Caption         =   "Startobjekt:"
          Height          =   255
-         Left            =   4200
+         Left            =   4080
          TabIndex        =   17
-         Top             =   240
+         Top             =   120
          Width           =   1215
       End
       Begin VB.Label Label2 
+         BackStyle       =   0  'Transparent
          Caption         =   "Projekttyp:"
          Height          =   255
-         Left            =   240
+         Left            =   120
          TabIndex        =   15
-         Top             =   240
+         Top             =   120
          Width           =   1215
+      End
+   End
+   Begin VB.PictureBox PnlBuild 
+      Appearance      =   0  '2D
+      ForeColor       =   &H80000008&
+      Height          =   5295
+      Left            =   240
+      ScaleHeight     =   5265
+      ScaleWidth      =   7785
+      TabIndex        =   33
+      Top             =   720
+      Width           =   7815
+      Begin VB.CheckBox ChkRemoveAcXCtrlInfos 
+         Caption         =   "Informationen zu nicht verwendeten ActiveX-Steuerelementen entfernen."
+         Height          =   375
+         Left            =   240
+         TabIndex        =   60
+         Top             =   4680
+         Width           =   7335
+      End
+      Begin VB.TextBox TxtCondCompArgs 
+         Height          =   345
+         Left            =   3480
+         TabIndex        =   58
+         Top             =   4200
+         Width           =   4215
+      End
+      Begin VB.TextBox TxtCmdlineArgs 
+         Height          =   345
+         Left            =   3480
+         TabIndex        =   56
+         Top             =   3720
+         Width           =   4215
+      End
+      Begin VB.Frame Frame3 
+         Caption         =   "Versionsinformationen"
+         Height          =   1815
+         Left            =   120
+         TabIndex        =   51
+         Top             =   1800
+         Width           =   7575
+         Begin VB.TextBox TxtVerInfoValue 
+            Height          =   1215
+            Left            =   2640
+            MultiLine       =   -1  'True
+            ScrollBars      =   2  'Vertikal
+            TabIndex        =   54
+            Top             =   480
+            Width           =   4815
+         End
+         Begin VB.ListBox LbVerInfo 
+            Height          =   1185
+            ItemData        =   "FVBProject.frx":00B0
+            Left            =   120
+            List            =   "FVBProject.frx":00C6
+            TabIndex        =   53
+            Top             =   480
+            Width           =   2415
+         End
+         Begin VB.Label Label14 
+            Caption         =   "Wert:"
+            Height          =   375
+            Left            =   2640
+            TabIndex        =   55
+            Top             =   240
+            Width           =   735
+         End
+         Begin VB.Label Label13 
+            Caption         =   "Typ:"
+            Height          =   375
+            Left            =   120
+            TabIndex        =   52
+            Top             =   240
+            Width           =   1095
+         End
+      End
+      Begin VB.Frame Frame2 
+         Caption         =   "Anwendung"
+         Height          =   1575
+         Left            =   3240
+         TabIndex        =   45
+         Top             =   120
+         Width           =   4455
+         Begin VB.PictureBox PbIcon 
+            Height          =   855
+            Left            =   3360
+            ScaleHeight     =   795
+            ScaleWidth      =   915
+            TabIndex        =   50
+            Top             =   600
+            Width           =   975
+         End
+         Begin VB.ComboBox CmbIconOfForm 
+            Height          =   345
+            ItemData        =   "FVBProject.frx":0115
+            Left            =   1080
+            List            =   "FVBProject.frx":0122
+            TabIndex        =   48
+            Top             =   720
+            Width           =   2175
+         End
+         Begin VB.TextBox TxtAppName 
+            Height          =   345
+            Left            =   1080
+            TabIndex        =   47
+            Top             =   240
+            Width           =   3255
+         End
+         Begin VB.Label Label12 
+            Caption         =   "Symbol:"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   49
+            Top             =   720
+            Width           =   975
+         End
+         Begin VB.Label Label11 
+            Caption         =   "Name:"
+            Height          =   375
+            Left            =   120
+            TabIndex        =   46
+            Top             =   240
+            Width           =   735
+         End
+      End
+      Begin VB.Frame Frame1 
+         Caption         =   "Versionsnummer"
+         Height          =   1575
+         Left            =   120
+         TabIndex        =   37
+         Top             =   120
+         Width           =   3015
+         Begin VB.CheckBox ChkVer 
+            Caption         =   "Automatisch erhöhen"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   44
+            Top             =   1200
+            Width           =   2655
+         End
+         Begin VB.TextBox TxtVerRevision 
+            Height          =   345
+            Left            =   2040
+            TabIndex        =   43
+            Top             =   600
+            Width           =   855
+         End
+         Begin VB.TextBox TxtVerMinor 
+            Height          =   345
+            Left            =   1080
+            TabIndex        =   41
+            Top             =   600
+            Width           =   855
+         End
+         Begin VB.TextBox TxtVerMajor 
+            Height          =   345
+            Left            =   120
+            TabIndex        =   39
+            Top             =   600
+            Width           =   855
+         End
+         Begin VB.Label Label10 
+            Caption         =   "Revision:"
+            Height          =   375
+            Left            =   2040
+            TabIndex        =   42
+            Top             =   360
+            Width           =   855
+         End
+         Begin VB.Label Label9 
+            Caption         =   "Neben:"
+            Height          =   375
+            Left            =   1080
+            TabIndex        =   40
+            Top             =   360
+            Width           =   855
+         End
+         Begin VB.Label Label8 
+            Caption         =   "Haupt:"
+            Height          =   375
+            Left            =   120
+            TabIndex        =   38
+            Top             =   360
+            Width           =   855
+         End
+      End
+      Begin VB.Label Label16 
+         Caption         =   "Argumente für bedingte Kompilierung:"
+         Height          =   375
+         Left            =   120
+         TabIndex        =   59
+         Top             =   4200
+         Width           =   3255
+      End
+      Begin VB.Label Label15 
+         Caption         =   "Befehlszeilenargumente:"
+         Height          =   375
+         Left            =   120
+         TabIndex        =   57
+         Top             =   3720
+         Width           =   3255
       End
    End
    Begin VB.PictureBox PnlDebug 
@@ -400,301 +707,6 @@ Begin VB.Form FVBPProperties
          End
       End
    End
-   Begin VB.PictureBox PnlCompile 
-      Height          =   6255
-      Left            =   600
-      ScaleHeight     =   6195
-      ScaleWidth      =   8115
-      TabIndex        =   34
-      Top             =   1080
-      Width           =   8175
-      Begin VB.TextBox TxtDllBaseAddress 
-         Height          =   375
-         Left            =   2400
-         TabIndex        =   71
-         Text            =   "&H11000000"
-         Top             =   5280
-         Width           =   2415
-      End
-      Begin VB.Frame Frame4 
-         Height          =   3855
-         Left            =   480
-         TabIndex        =   63
-         Top             =   1200
-         Width           =   6975
-         Begin VB.CommandButton BtnMoreOptimisations 
-            Caption         =   "Weitere Optimierungen ..."
-            Height          =   495
-            Left            =   480
-            TabIndex        =   69
-            Top             =   2880
-            Width           =   3015
-         End
-         Begin VB.CheckBox ChkGenerDebugInfos 
-            Caption         =   "Debug-Informationen für symbolischen Debugger generieren"
-            Height          =   375
-            Left            =   480
-            TabIndex        =   68
-            Top             =   2400
-            Width           =   6015
-         End
-         Begin VB.CheckBox ChkOptimPentPro 
-            Caption         =   "Für Pentium Pro (tm) optimieren"
-            Height          =   375
-            Left            =   480
-            TabIndex        =   67
-            Top             =   1920
-            Width           =   3495
-         End
-         Begin VB.OptionButton ObNoOptim 
-            Caption         =   "Keine Optimierung"
-            Height          =   495
-            Left            =   480
-            TabIndex        =   66
-            Top             =   1320
-            Width           =   5655
-         End
-         Begin VB.OptionButton ObOptimCodeSize 
-            Caption         =   "Code-Größe optimieren"
-            Height          =   495
-            Left            =   480
-            TabIndex        =   65
-            Top             =   840
-            Width           =   5655
-         End
-         Begin VB.OptionButton ObOptimExecSpeed 
-            Caption         =   "Code-Ausführungsgeschwindigkeit optimieren"
-            Height          =   495
-            Left            =   480
-            TabIndex        =   64
-            Top             =   360
-            Width           =   5655
-         End
-      End
-      Begin VB.OptionButton ObCompileNative 
-         Caption         =   "Kompilieren zu System-Code (Native Code)"
-         Height          =   375
-         Left            =   720
-         TabIndex        =   62
-         Top             =   720
-         Width           =   4575
-      End
-      Begin VB.OptionButton ObCompilePCode 
-         Caption         =   "Kompilieren zu P-Code"
-         Height          =   375
-         Left            =   720
-         TabIndex        =   61
-         Top             =   240
-         Width           =   4575
-      End
-      Begin VB.Label Label17 
-         Caption         =   "DLL-Basisadresse:"
-         Height          =   495
-         Left            =   600
-         TabIndex        =   70
-         Top             =   5280
-         Width           =   1815
-      End
-   End
-   Begin VB.PictureBox PnlBuild 
-      Height          =   6255
-      Left            =   360
-      ScaleHeight     =   6195
-      ScaleWidth      =   8115
-      TabIndex        =   33
-      Top             =   840
-      Width           =   8175
-      Begin VB.CheckBox ChkRemoveAcXCtrlInfos 
-         Caption         =   "Informationen zu nicht verwendeten ActiveX-Steuerelementen entfernen."
-         Height          =   495
-         Left            =   240
-         TabIndex        =   60
-         Top             =   5400
-         Width           =   7695
-      End
-      Begin VB.TextBox TxtCondCompArgs 
-         Height          =   375
-         Left            =   3840
-         TabIndex        =   58
-         Top             =   4920
-         Width           =   4095
-      End
-      Begin VB.TextBox TxtCmdlineArgs 
-         Height          =   375
-         Left            =   3840
-         TabIndex        =   56
-         Top             =   4440
-         Width           =   4095
-      End
-      Begin VB.Frame Frame3 
-         Caption         =   "Versionsinformationen"
-         Height          =   2055
-         Left            =   240
-         TabIndex        =   51
-         Top             =   2160
-         Width           =   7695
-         Begin VB.TextBox TxtVerInfoValue 
-            Height          =   1095
-            Left            =   2760
-            MultiLine       =   -1  'True
-            ScrollBars      =   2  'Vertikal
-            TabIndex        =   54
-            Top             =   720
-            Width           =   4695
-         End
-         Begin VB.ListBox LbVerInfo 
-            Height          =   1080
-            ItemData        =   "FVBProject.frx":00B0
-            Left            =   240
-            List            =   "FVBProject.frx":00C6
-            TabIndex        =   53
-            Top             =   720
-            Width           =   2415
-         End
-         Begin VB.Label Label14 
-            Caption         =   "Wert:"
-            Height          =   375
-            Left            =   2760
-            TabIndex        =   55
-            Top             =   360
-            Width           =   735
-         End
-         Begin VB.Label Label13 
-            Caption         =   "Typ:"
-            Height          =   375
-            Left            =   240
-            TabIndex        =   52
-            Top             =   360
-            Width           =   1095
-         End
-      End
-      Begin VB.Frame Frame2 
-         Caption         =   "Anwendung"
-         Height          =   1815
-         Left            =   3600
-         TabIndex        =   45
-         Top             =   240
-         Width           =   4335
-         Begin VB.PictureBox PbIcon 
-            Height          =   855
-            Left            =   3240
-            ScaleHeight     =   795
-            ScaleWidth      =   795
-            TabIndex        =   50
-            Top             =   840
-            Width           =   855
-         End
-         Begin VB.ComboBox CmbIconOfForm 
-            Height          =   375
-            ItemData        =   "FVBProject.frx":0115
-            Left            =   1080
-            List            =   "FVBProject.frx":0122
-            TabIndex        =   48
-            Top             =   840
-            Width           =   2055
-         End
-         Begin VB.TextBox TxtAppName 
-            Height          =   375
-            Left            =   1080
-            TabIndex        =   47
-            Top             =   360
-            Width           =   3015
-         End
-         Begin VB.Label Label12 
-            Caption         =   "Symbol:"
-            Height          =   255
-            Left            =   240
-            TabIndex        =   49
-            Top             =   840
-            Width           =   975
-         End
-         Begin VB.Label Label11 
-            Caption         =   "Name:"
-            Height          =   375
-            Left            =   240
-            TabIndex        =   46
-            Top             =   360
-            Width           =   735
-         End
-      End
-      Begin VB.Frame Frame1 
-         Caption         =   "Versionsnummer"
-         Height          =   1815
-         Left            =   240
-         TabIndex        =   37
-         Top             =   240
-         Width           =   3255
-         Begin VB.CheckBox ChkVer 
-            Caption         =   "Automatisch erhöhen"
-            Height          =   255
-            Left            =   240
-            TabIndex        =   44
-            Top             =   1320
-            Width           =   2655
-         End
-         Begin VB.TextBox TxtVerRevision 
-            Height          =   375
-            Left            =   2160
-            TabIndex        =   43
-            Top             =   840
-            Width           =   855
-         End
-         Begin VB.TextBox TxtVerMinor 
-            Height          =   375
-            Left            =   1200
-            TabIndex        =   41
-            Top             =   840
-            Width           =   855
-         End
-         Begin VB.TextBox TxtVerMajor 
-            Height          =   375
-            Left            =   240
-            TabIndex        =   39
-            Top             =   840
-            Width           =   855
-         End
-         Begin VB.Label Label10 
-            Caption         =   "Revision:"
-            Height          =   375
-            Left            =   2160
-            TabIndex        =   42
-            Top             =   480
-            Width           =   855
-         End
-         Begin VB.Label Label9 
-            Caption         =   "Neben:"
-            Height          =   375
-            Left            =   1200
-            TabIndex        =   40
-            Top             =   480
-            Width           =   855
-         End
-         Begin VB.Label Label8 
-            Caption         =   "Haupt:"
-            Height          =   375
-            Left            =   240
-            TabIndex        =   38
-            Top             =   480
-            Width           =   855
-         End
-      End
-      Begin VB.Label Label16 
-         Caption         =   "Argumente für bedingte Kompilierung:"
-         Height          =   375
-         Left            =   240
-         TabIndex        =   59
-         Top             =   4920
-         Width           =   3495
-      End
-      Begin VB.Label Label15 
-         Caption         =   "Befehlszeilenargumente:"
-         Height          =   375
-         Left            =   240
-         TabIndex        =   57
-         Top             =   4440
-         Width           =   3495
-      End
-   End
    Begin VB.CommandButton BtnHelp 
       Caption         =   "Hilfe"
       Height          =   375
@@ -771,9 +783,12 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
-Private m_ProjectType As EVBProjectType 'MVBProject.
+'Private m_ProjectType As EVBProjectType 'MVBProject.
+Private ProjProps As VBProjProps
+Private m_Props   As VBProjProps
 
 Private Sub Form_Load()
+    Set ProjProps = New VBProjProps
     PnlGeneral.ZOrder 0
     Me.Move Me.Left, Me.Top, 8655, 8160
     CmbProjectType.ListIndex = 0
@@ -782,14 +797,14 @@ Private Sub Form_Load()
 End Sub
 
 Private Sub Form_Resize()
-    Dim l As Single: l = PnlGeneral.Left
-    Dim t As Single: t = PnlGeneral.Top
+    Dim L As Single: L = PnlGeneral.Left
+    Dim T As Single: T = PnlGeneral.Top
     Dim W As Single: W = PnlGeneral.Width
     Dim H As Single: H = PnlGeneral.Height
-    If W > 0 And H > 0 Then PnlBuild.Move l, t, W, H
-    If W > 0 And H > 0 Then PnlCompile.Move l, t, W, H
-    If W > 0 And H > 0 Then PnlComponent.Move l, t, W, H
-    If W > 0 And H > 0 Then PnlDebug.Move l, t, W, H
+    If W > 0 And H > 0 Then PnlBuild.Move L, T, W, H
+    If W > 0 And H > 0 Then PnlCompile.Move L, T, W, H
+    If W > 0 And H > 0 Then PnlComponent.Move L, T, W, H
+    If W > 0 And H > 0 Then PnlDebug.Move L, T, W, H
 End Sub
 
 Private Sub BtnMoreOptimisations_Click()
@@ -797,9 +812,9 @@ Private Sub BtnMoreOptimisations_Click()
 End Sub
 
 Private Sub CmbProjectType_Click()
-    m_ProjectType = MVBProject.EVBProjectType_FromCBLB(CmbProjectType)
+    m_ProjectType = ProjProps.EVBProjectType_FromCBLB(CmbProjectType)
     EnableControls
-    'Debug.Print MVBProject.EVBProjectType_ToStr(m_ProjectType)
+    'Debug.Print ProjProps.EVBProjectType_ToStr(m_ProjectType)
 End Sub
 
 Private Sub OptGeneral_Click()

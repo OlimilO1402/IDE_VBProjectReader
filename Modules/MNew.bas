@@ -36,8 +36,8 @@ Public Function PathFileName(ByVal aPathFileName As String, _
     Set PathFileName = New PathFileName: PathFileName.New_ aPathFileName, aFileName, aExt
 End Function
 
-Public Function ConfigIniDocument(pfn As PathFileName) As ConfigIniDocument
-    Set ConfigIniDocument = New ConfigIniDocument: ConfigIniDocument.New_ pfn
+Public Function ConfigIniDocument(PFN As PathFileName) As ConfigIniDocument
+    Set ConfigIniDocument = New ConfigIniDocument: ConfigIniDocument.New_ PFN
 End Function
 
 Public Function ConfigIniKeyValue(IniFile As ConfigIniDocument, _
@@ -72,8 +72,16 @@ End Function
 Public Function VBProjProps(cid As ConfigIniDocument) As VBProjProps
     Set VBProjProps = New VBProjProps: VBProjProps.New_ cid
 End Function
-Public Function VBCodeFile(pfn As PathFileName, ByVal Name As String) As VBCodeFile
-    Set VBCodeFile = New VBCodeFile: VBCodeFile.New_ pfn, Name
+
+Public Function VBReference(ByVal Guid As String, ByVal Ver1 As String, ByVal Ver2 As String, ByVal Path As String, ByVal Name As String) As VBReference
+    Set VBReference = New VBReference: VBReference.New_ Guid, Ver1, Ver2, Path, Name
+End Function
+Public Function VBReferenceP(ByVal s As String) As VBReference
+    Set VBReferenceP = New VBReference: VBReferenceP.NewP s
+End Function
+
+Public Function VBCodeFile(PFN As PathFileName, ByVal Name As String) As VBCodeFile
+    Set VBCodeFile = New VBCodeFile: VBCodeFile.New_ Name, "", PFN
 End Function
 
 Public Function Version(ByVal aMajor As Long, ByVal aMinor As Long, Optional ByVal aBuild As Long = -1, Optional ByVal aRevision As Long = -1) As Version
@@ -91,5 +99,9 @@ End Function
 
 Public Function Nullable(ByVal vt As EVbVarType) As Nullable
     Set Nullable = New Nullable: Nullable.New_ vt
+End Function
+
+Public Function ModalDialog(Dialog As Form, BtnOK As CommandButton, BtnCancel As CommandButton, Optional ByVal IsReadOnly As Boolean = False) As ModalDialog
+    Set ModalDialog = New ModalDialog: ModalDialog.New_ Dialog, BtnOK, BtnCancel, IsReadOnly
 End Function
 
